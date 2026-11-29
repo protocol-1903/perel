@@ -6,6 +6,7 @@
 -- ============================================================================
 
 require "general"
+require "util"
 
 ---@class (partial) PEREL
 ---@field get_fluidbox_neighoburs fun(entity: LuaEntity, include_underground?: boolean, include_linked?: boolean): LuaEntity[] -- Returns any fluidbox connected neighbours. by default only includes normal connections
@@ -115,7 +116,7 @@ end
 perel.mod_data = prototypes.mod_data.perel.data --[[@as PEREL.mod_data]]
 
 ---Stores all of the normal connection categories found on an entity as a boolean dictionary. Lazy loaded as required
-perel.entity_connection_categories = perel.mod_data.connection_category_overrides
+perel.entity_connection_categories = table.deepcopy(perel.mod_data.connection_category_overrides)
 
 ---Returns the connection category dictionary for an entity, and creates it if it don't already exist
 ---@param prototype LuaEntityPrototype
