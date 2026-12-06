@@ -1,6 +1,6 @@
 ---------------------------------------------------------------------------------------------------
 Version: 1.2.4
-Date: ????
+Date: 2026-12-05
   Changes:
     - Added perel global in data stage
     - Added perel mod-data object
