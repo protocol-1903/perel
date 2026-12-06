@@ -5,6 +5,8 @@
 -- See LICENSE for complete terms.
 -- ============================================================================
 
+require "__perel__/util/scripts/general"
+
 if not perel.event_categories.circuit_wire and
   not perel.event_categories.electric_wire and
   not perel.event_categories.circuit_network and

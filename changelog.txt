@@ -11,6 +11,7 @@ Date: ????
     - Added perel.postprocess[] for functions that need to run after (most) mods load
   Bugfixes:
     - Fixed perel.get_possible_fluidbox_neighbours_by_fluidbox_and_connection() return annotations
+    - Fixed that networked events would crash since util files are not loaded
 ---------------------------------------------------------------------------------------------------
 Version: 1.2.3
 Date: 2026-10-29
