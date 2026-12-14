@@ -8,7 +8,7 @@
 ---@class (partial) PEREL
 ---@field calculate_power fun(power: number): data.Energy -- Parses a number into Watts. May lose precision of lower digits
 ---@field parse_power fun(power: data.Energy): number -- Parses Joules or Watts into a number
----@field parse_si fun(number: number): string -- Parses the SI representation of a number
+---@field parse_si fun(number: number, precision: 0|1|2|3?): string -- Parses the SI representation of a number
 perel = perel or {}
 
 local mult_lookup = {
@@ -61,12 +61,13 @@ end
 
 ---Parses the SI representation of a number
 ---@param number number
+---@param precision 0|1|2|3?
 ---@return string
-perel.parse_si = function(number)
+perel.parse_si = function(number, precision)
   local exp = ("%e"):format(number)
   local mult = tonumber(exp:sub(-1))
   local pow = tonumber(exp:sub(1, -5)) * (10 ^ (mult % 3))
-  return (mult >= 3 and "%.1f %s" or "%.2f %s"):format(pow, mult_lookup.int2str[(mult - mult % 3) / 3])
+  return (precision == 1 and "%.1f %s" or precision == 2 and "%.2f %s" or precision == 3 and "%.3f %s" or "%.0f %s"):format(pow, mult_lookup.int2str[(mult - mult % 3) / 3])
 end
 
 return perel

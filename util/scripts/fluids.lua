@@ -19,6 +19,7 @@ require "util"
 ---@field get_possible_fluidbox_neighbours fun(entity: LuaEntity, categories?: {[string]: true?}): LuaEntity[] -- Returns the neighbours that might connect to the entity's fluidboxes. may return duplicate entries if an entity collides with multiple pipe connection targets
 ---@field get_possible_fluidbox_neighbours_by_fluidbox_and_connection fun(entity: LuaEntity, categories?: {[string]: true?}): LuaEntity[][][] -- Returns the neighbours that might connect to the entity's fluidboxes, indexed by fluidbox and connection id. may return duplicate entries if an entity collides with multiple pipe connection targets
 ---@field get_fluid fun(entity: LuaEntity, index?: uint): Fluid? -- Returns the fluid found in the entity's fluidbox, with the amount adjusted to what the fluid segment contains
+---@field calculate_fluid_consumption fun(entity: LuaEntity): FluidAmount -- Returns the fluid energy source consumption of this entity
 perel = perel or {}
 
 ---Returns any fluidbox connected neighbours. by default only includes normal connections
@@ -216,6 +217,28 @@ perel.get_fluid = function (entity, index)
   local segment = entity.get_fluid_segment_fluid(index or 1)
   fluid.amount = segment and segment.amount or fluid.amount
   return fluid
+end
+
+---@param entity LuaEntity
+---@return FluidAmount
+perel.calculate_fluid_consumption = function (entity)
+  if entity.type == "entity-ghost" or not entity.active then return 0 end
+  local prototype = entity.prototype
+  local energy_souce = prototype.fluid_energy_source_prototype
+  if not energy_souce then return 0 end
+  ---@cast prototype.energy_usage -?
+  local fluid = entity.get_fluid(energy_souce.fluid_box.index)
+  if not fluid or fluid.temperature and (fluid.temperature < energy_souce.minimum_input_temperature or fluid.temperature > energy_souce.maximum_input_temperature) then return 0 end
+  local fluid_prototype = prototypes.fluid[fluid.name]
+  local energy_usage = prototype.energy_usage * 60 * (prototype.energy_usage_quality_scaling and prototype.energy_usage_quality_multiplier[entity.quality] or 1)
+  local stored_energy = 0 --[[@as number]]
+  if energy_souce.burns_fluid and fluid_prototype.fuel_value ~= 0 then
+    stored_energy = fluid_prototype.fuel_value -- J/unit
+  elseif not energy_souce.burns_fluid and fluid.temperature then
+    local deltaT = math.min(fluid.temperature, math.min(energy_souce.maximum_temperature or fluid.temperature)) - fluid_prototype.default_temperature -- C
+    stored_energy = deltaT * fluid_prototype.heat_capacity -- J/unit
+  end
+  return stored_energy > 0 and energy_usage / stored_energy or 0
 end
 
 return perel
