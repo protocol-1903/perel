@@ -10,7 +10,9 @@ require "__perel__/util/scripts/general"
 if not perel.event_categories.circuit_wire and
   not perel.event_categories.electric_wire and
   not perel.event_categories.circuit_network and
-  not perel.event_categories.electric_network then return end
+  not perel.event_categories.electric_network then
+  return
+end
 
 ---@diagnostic disable-next-line: assign-type-mismatch
 ---@class (partial) PEREL.storage
@@ -22,7 +24,7 @@ storage = storage or {}
 
 perel.on_init(function()
   storage.electric_wire_connection_target_cache = { ["entity-ghost"] = false } -- dynamically generated, cleared when mods change/update
-  storage.circuit_wire_connection_target_cache = { ["entity-ghost"] = false } -- dynamically generated, cleared when mods change/update
+  storage.circuit_wire_connection_target_cache = { ["entity-ghost"] = false }  -- dynamically generated, cleared when mods change/update
   storage.electric_network_last_added = storage.electric_network_last_added or {}
   storage.circuit_network_last_added = storage.circuit_network_last_added or {}
 end)
@@ -51,11 +53,11 @@ end
 ---@return boolean
 local function invalid_wall(entity)
   if entity.type == "entity-ghost" and entity.ghost_type ~= "wall" or entity.type ~= "wall" then return false end
-  for _, direction in pairs{
+  for _, direction in pairs {
     "north",
     "east",
     "south",
-    "west"
+    "west",
   } do
     local neighbour = entity.wall_neighbours[direction]
     if neighbour and (neighbour.type == "entity-ghost" and neighbour.ghost_type or neighbour.type) == "gate" then return false end
@@ -75,19 +77,19 @@ local function get_wire_connector_id(entity, cursor_position, wire_type)
   local direction = entity.direction
 
   return defines.wire_connector_id[
-    wire_type == defines.wire_type.copper and prototype.type == "power-switch" and (cursor_position.x < position.x and "power_switch_left_copper" or "power_switch_right_copper") or
-    wire_type == defines.wire_type.copper and prototype.type == "electric-pole" and "pole_copper" or (
-      prototype.active_energy_usage and prototype.type ~= "rocket-silo" and (
-        "combinator_" .. (
-          ( -- check that we are selecting the input side of the combinator
-            direction == 00 and cursor_position.y > position.y or
-            direction == 04 and cursor_position.x < position.x or
-            direction == 08 and cursor_position.y < position.y or
-            direction == 12 and cursor_position.x > position.x
-          ) and "input_" or "output_"
-        )
-      ) or "circuit_"
-    ) .. (wire_type == defines.wire_type.green and "green" or "red")
+  wire_type == defines.wire_type.copper and prototype.type == "power-switch" and (cursor_position.x < position.x and "power_switch_left_copper" or "power_switch_right_copper") or
+  wire_type == defines.wire_type.copper and prototype.type == "electric-pole" and "pole_copper" or (
+    prototype.active_energy_usage and prototype.type ~= "rocket-silo" and (
+      "combinator_" .. (
+        ( -- check that we are selecting the input side of the combinator
+          direction == 00 and cursor_position.y > position.y or
+          direction == 04 and cursor_position.x < position.x or
+          direction == 08 and cursor_position.y < position.y or
+          direction == 12 and cursor_position.x > position.x
+        ) and "input_" or "output_"
+      )
+    ) or "circuit_"
+  ) .. (wire_type == defines.wire_type.green and "green" or "red")
   ]
 end
 
@@ -97,27 +99,27 @@ local function get_wire_connectors(entity)
   local type = entity.type == "entity-ghost" and entity.ghost_type or entity.type
   local connectors = {}
   for _, wire_connector_id in pairs(
-    ---@diagnostic disable-next-line: param-type-mismatch
+  ---@diagnostic disable-next-line: param-type-mismatch
     (type == "arithmetic-combinator" or type == "decider-combinator" or type == "selector-combinator") and {
       defines.wire_connector_id.combinator_input_green,
       defines.wire_connector_id.combinator_input_red,
       defines.wire_connector_id.combinator_output_green,
-      defines.wire_connector_id.combinator_output_red
+      defines.wire_connector_id.combinator_output_red,
     } or type == "electric-pole" and {
       defines.wire_connector_id.pole_copper,
       defines.wire_connector_id.circuit_green,
-      defines.wire_connector_id.circuit_red
+      defines.wire_connector_id.circuit_red,
     } or type == "power-switch" and {
       defines.wire_connector_id.power_switch_left_copper,
       defines.wire_connector_id.power_switch_right_copper,
       defines.wire_connector_id.circuit_green,
-      defines.wire_connector_id.circuit_red
+      defines.wire_connector_id.circuit_red,
     } or {
       defines.wire_connector_id.circuit_green,
-      defines.wire_connector_id.circuit_red
+      defines.wire_connector_id.circuit_red,
     }
   ) do
-    
+
   end
 end
 
@@ -126,7 +128,7 @@ local build_events = {
   [defines.events.on_robot_built_entity] = true,
   [defines.events.on_space_platform_built_entity] = true,
   [defines.events.script_raised_built] = true,
-  [defines.events.script_raised_revive] = true
+  [defines.events.script_raised_revive] = true,
 }
 
 local wire_types = {
@@ -143,11 +145,11 @@ local wire_types = {
   -- item->wire_type
   ["copper-wire"] = defines.wire_type.copper,
   ["green-wire"] = defines.wire_type.green,
-  ["red-wire"] = defines.wire_type.red
+  ["red-wire"] = defines.wire_type.red,
 }
 
 ---@param event EventData.on_built_entity|EventData.on_robot_built_entity|EventData.on_space_platform_built_entity|EventData.script_raised_built|EventData.script_raised_revive|EventData.on_player_mined_entity|EventData.on_robot_mined_entity|EventData.on_space_platform_mined_entity|EventData.script_raised_destroy|EventData.on_entity_died
-perel.on_event({perel.events.on_built, perel.events.on_destroyed}, function (event)
+perel.on_event({ perel.events.on_built, perel.events.on_destroyed }, function(event)
   -- if tagged then update the references (only applies to build events)
   for i in pairs(event.tags and event.tags.perel and event.tags.perel.circuit_network_last_added or {}) do
     storage.circuit_network_last_added[i].entity = event.entity
@@ -195,7 +197,7 @@ perel.on_event({perel.events.on_built, perel.events.on_destroyed}, function (eve
         if wire_connection.origin == defines.wire_origin.player then
           -- generate event data
           if wires then
-            solo_event_data[#solo_event_data+1] = {
+            solo_event_data[#solo_event_data + 1] = {
               name = type .. "_wire_" .. (build and "added" or "removed"),
               tick = event.tick,
               player_index = event.player_index or nil,
@@ -207,9 +209,9 @@ perel.on_event({perel.events.on_built, perel.events.on_destroyed}, function (eve
             }
           end
           if network ~= nil then
-            combined_event_data.destinations[#combined_event_data.destinations+1] = {
+            combined_event_data.destinations[#combined_event_data.destinations + 1] = {
               entity = wire_connection.target.owner,
-              connector_id = wire_connection.target.wire_connector_id
+              connector_id = wire_connection.target.wire_connector_id,
             }
             if network == 0 then
               network = wire_connection.target.network_id
@@ -228,10 +230,10 @@ perel.on_event({perel.events.on_built, perel.events.on_destroyed}, function (eve
       -- update combined network event, if possible
       if network == false then
         combined_event_data.name = type .. "_network_" .. (build and "merged" or "split")
-        combined_events[#combined_events+1] = combined_event_data
+        combined_events[#combined_events + 1] = combined_event_data
       elseif network == 0 then
         combined_event_data.name = type .. "_network_" .. (build and "created" or "destroyed")
-        combined_events[#combined_events+1] = combined_event_data
+        combined_events[#combined_events + 1] = combined_event_data
       end
     end
   end
@@ -257,7 +259,7 @@ end)
 
 -- special handling for when shift clicking a pole to disconnect neighbours
 ---@param event EventData.CustomInputEvent
-perel.on_event("perel-build-shift", function (event)
+perel.on_event("perel-build-shift", function(event)
   local player = game.get_player(event.player_index)
 
   -- only check if the player is not holding anything or the item does not have a place result and does not have a tile result
@@ -279,10 +281,10 @@ perel.on_event("perel-build-shift", function (event)
   local solo_event_data = {} -- for each on_wire_removed
   local combined_events = {} -- for each on_network_destroyed/split
 
-  for i, wire_id in pairs{
+  for i, wire_id in pairs {
     defines.wire_connector_id.pole_copper,
     defines.wire_connector_id.circuit_green,
-    defines.wire_connector_id.circuit_red
+    defines.wire_connector_id.circuit_red,
   } do
     local wire_connector = entity.get_wire_connector(wire_id, false) --[[@as LuaWireConnector]]
     local electric = i == 1
@@ -309,7 +311,7 @@ perel.on_event("perel-build-shift", function (event)
         -- ignore radar and script added connections
         if wire_connection.origin == defines.wire_origin.player then
           -- generate event data
-          solo_event_data[#solo_event_data+1] = {
+          solo_event_data[#solo_event_data + 1] = {
             name = type .. "_wire_removed",
             tick = event.tick,
             player_index = event.player_index or nil,
@@ -320,9 +322,9 @@ perel.on_event("perel-build-shift", function (event)
             wire_type = wire_connection.target.wire_type,
           }
           if network ~= nil then
-            combined_event_data.destinations[#combined_event_data.destinations+1] = {
+            combined_event_data.destinations[#combined_event_data.destinations + 1] = {
               entity = wire_connection.target.owner,
-              connector_id = wire_connection.target.wire_connector_id
+              connector_id = wire_connection.target.wire_connector_id,
             }
             if network == 0 then
               network = wire_connection.target.network_id
@@ -341,10 +343,10 @@ perel.on_event("perel-build-shift", function (event)
       -- update combined network event, if possible
       if network == false then
         combined_event_data.name = type .. "_network_split"
-        combined_events[#combined_events+1] = combined_event_data
+        combined_events[#combined_events + 1] = combined_event_data
       elseif network == 0 then
         combined_event_data.name = type .. "_network_destroyed"
-        combined_events[#combined_events+1] = combined_event_data
+        combined_events[#combined_events + 1] = combined_event_data
       end
     end
     if i == 1 and wire_connector.connection_count ~= 0 then
@@ -356,7 +358,7 @@ perel.on_event("perel-build-shift", function (event)
   for _, event_data in pairs(combined_events) do
     perel.remove_invalid(event_data.destinations) -- cleanse in case some mod did something
     if #event_data.destinations ~= 0 then
-      perel.delayed_fire_event(event_data.name, event_data, event_data.name:find("split"))
+      perel.delayed_fire_event(event_data.name, event_data, event_data.name:find "split")
     end
   end
   for _, event_data in pairs(solo_event_data) do
@@ -367,7 +369,7 @@ end)
 -- special handling for the edge case that the network is not split when a power pole is deconstructed
 ---@param event EventData.on_electric_network_split
 ---@return boolean
-perel.special_handlers.electric_network_split = function (event)
+perel.special_handlers.electric_network_split = function(event)
   local network
   for _, destination in pairs(event.destinations) do
     local e = destination.entity
@@ -385,7 +387,7 @@ end
 -- special handling for the edge case that the network is not split when a power pole is deconstructed
 ---@param event EventData.on_circuit_network_split
 ---@return boolean
-perel.special_handlers.circuit_network_split = function (event)
+perel.special_handlers.circuit_network_split = function(event)
   local network
   for _, destination in pairs(event.destinations) do
     local e = destination.entity
@@ -405,7 +407,7 @@ if not perel.event_categories.circuit_wire and not perel.event_categories.electr
 
 -- remove monitor, if no longer holding a wire
 ---@param event EventData.on_player_cursor_stack_changed
-perel.on_event(defines.events.on_player_cursor_stack_changed, function (event)
+perel.on_event(defines.events.on_player_cursor_stack_changed, function(event)
   local player = game.get_player(event.player_index)
   local item = player.cursor_stack
   if player.is_cursor_empty() or not item or not item.valid_for_read or (item.name ~= "green-wire" and item.name ~= "red-wire" and item.name ~= "copper-wire") then
@@ -422,7 +424,7 @@ end)
 
 -- you can't pipette a wire so just nil out regardless
 ---@param event EventData.CustomInputEvent
-perel.on_event("perel-pipette", function (event)
+perel.on_event("perel-pipette", function(event)
   if storage.electric_network_last_added[event.player_index] then
     perel.insert_tag(storage.electric_network_last_added[event.player_index].entity, "electric_network_last_added", nil, event.player_index)
     storage.electric_network_last_added[event.player_index] = nil
@@ -434,13 +436,15 @@ perel.on_event("perel-pipette", function (event)
 end)
 
 ---@param event EventData.CustomInputEvent
-perel.on_event("perel-build", function (event)
+perel.on_event("perel-build", function(event)
   local player = game.get_player(event.player_index)
 
   -- only check for new network connections if the player is holding a wire and hovering over an entity
   if player.is_cursor_empty() or not player.cursor_stack or not player.cursor_stack.valid_for_read or
     (player.cursor_stack.name ~= "green-wire" and player.cursor_stack.name ~= "red-wire" and player.cursor_stack.name ~= "copper-wire") or
-    not player.selected or not player.selected.valid then return end
+    not player.selected or not player.selected.valid then
+    return
+  end
 
   local wire_destination = player.selected
   local destination_prototype = wire_destination.name == "entity-ghost" and wire_destination.ghost_prototype or wire_destination.prototype
@@ -463,7 +467,7 @@ perel.on_event("perel-build", function (event)
     ---@diagnostic disable-next-line: undefined-field
     storage[type .. "_network_last_added"][event.player_index] = {
       entity = wire_destination,
-      connector_id = get_wire_connector_id(wire_destination, event.cursor_position, wire_types[player.cursor_stack.name])
+      connector_id = get_wire_connector_id(wire_destination, event.cursor_position, wire_types[player.cursor_stack.name]),
     }
     return
   end
@@ -490,12 +494,12 @@ perel.on_event("perel-build", function (event)
       destinations = {
         {
           entity = wire_source,
-          connector_id = solo_event_data.source_connector_id
+          connector_id = solo_event_data.source_connector_id,
         },
         {
           entity = wire_destination,
-          connector_id = solo_event_data.destination_connector_id -- aint gonna do that shit again
-        }
+          connector_id = solo_event_data.destination_connector_id, -- aint gonna do that shit again
+        },
       },
       wire_type = wire_type,
     }
@@ -544,12 +548,12 @@ perel.on_event("perel-build", function (event)
     else
       storage[type .. "_network_last_added"][event.player_index] = {
         entity = wire_destination,
-        connector_id = solo_event_data.destination_connector_id
+        connector_id = solo_event_data.destination_connector_id,
       } -- add the tag to the destination
       perel.insert_tag(wire_destination, type .. "_network_last_added", true, event.player_index)
     end
   elseif wire_destination.unit_number == wire_source.unit_number then
     -- remove the tag, just clicked the same entity again
-      perel.insert_tag(wire_destination, type .. "_network_last_added", nil, event.player_index)
+    perel.insert_tag(wire_destination, type .. "_network_last_added", nil, event.player_index)
   end
 end)

@@ -54,14 +54,14 @@ perel.events.on_built = {
   defines.events.on_robot_built_entity,
   defines.events.on_space_platform_built_entity,
   defines.events.script_raised_built,
-  defines.events.script_raised_revive
+  defines.events.script_raised_revive,
 }
 perel.events.on_destroyed = {
   defines.events.on_player_mined_entity,
   defines.events.on_robot_mined_entity,
   defines.events.on_space_platform_mined_entity,
   defines.events.script_raised_destroy,
-  defines.events.on_entity_died
+  defines.events.on_entity_died,
 }
 
 -- per-event special handlers ran before the event is sent
@@ -72,7 +72,7 @@ perel.enabled_events = {}
 -- probably a bad idea but oh well
 local all_events = settings.startup["perel-enable-all-events"].value
 for name, setting in pairs(settings.startup) do
-  if name:sub(1,6) == "perel_" and (all_events or setting.value) then
+  if name:sub(1, 6) == "perel_" and (all_events or setting.value) then
     ---@diagnostic disable-next-line: inject-field
     perel.enabled_events[name:sub(7)] = true
   end

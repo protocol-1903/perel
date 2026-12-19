@@ -6,7 +6,7 @@
 -- ============================================================================
 
 -- create a hidden mod setting for every event we use, enableable per-event as mods need them
-for _, event_name in pairs{
+for _, event_name in pairs {
   "pre_circuit_wire_added",
   "circuit_wire_added",
   "pre_circuit_wire_removed",
@@ -32,22 +32,22 @@ for _, event_name in pairs{
   "pre_electric_network_split",
   "electric_network_split",
 } do
-  data:extend{{
+  data:extend { {
     type = "bool-setting",
     setting_type = "startup",
     name = "perel_" .. event_name,
     hidden = true,
     default_value = false,
-    forced_value = false
-  }}
+    forced_value = false,
+  } }
 end
 
 -- create an mod setting to turn on all events
-data:extend{{
+data:extend { {
   type = "bool-setting",
   setting_type = "startup",
   name = "perel-enable-all-events",
   hidden = true,
   default_value = false,
-  forced_value = not not mods["0-event-trace"] -- turns all events on when event trace enabled
-}}
+  forced_value = not not mods["0-event-trace"], -- turns all events on when event trace enabled
+} }

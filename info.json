@@ -7,5 +7,7 @@
   "contact": "https://discord.gg/K3fXMGVc4z",
   "homepage": "https://github.com/protocol-1903/perel",
   "factorio_version": "2.1",
-  "dependencies": ["base"]
+  "dependencies": [
+    "base"
+  ]
 }

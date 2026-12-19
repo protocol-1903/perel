@@ -11,18 +11,18 @@
 ---@diagnostic disable-next-line: duplicate-doc-alias
 ---@enum defines.events
 defines.events = {
-  on_pre_electric_wire_added = #{}--[[@as defines.events.on_pre_electric_wire_added]],
-  on_electric_wire_added = #{}--[[@as defines.events.on_electric_wire_added]],
-  on_pre_electric_wire_removed = #{}--[[@as defines.events.on_pre_electric_wire_removed]],
-  on_electric_wire_removed = #{}--[[@as defines.events.on_electric_wire_removed]],
-  on_pre_electric_network_created = #{}--[[@as defines.events.on_pre_electric_network_created]],
-  on_electric_network_created = #{}--[[@as defines.events.on_electric_network_created]],
-  on_pre_electric_network_destroyed = #{}--[[@as defines.events.on_pre_electric_network_destroyed]],
-  on_electric_network_destroyed = #{}--[[@as defines.events.on_electric_network_destroyed]],
-  on_pre_electric_network_merged = #{}--[[@as defines.events.on_pre_electric_network_merged]],
-  on_electric_network_merged = #{}--[[@as defines.events.on_electric_network_merged]],
-  on_pre_electric_network_split = #{}--[[@as defines.events.on_pre_electric_network_split]],
-  on_electric_network_split = #{}--[[@as defines.events.on_electric_network_split]]
+  on_pre_electric_wire_added = #{} --[[@as defines.events.on_pre_electric_wire_added]],
+  on_electric_wire_added = #{} --[[@as defines.events.on_electric_wire_added]],
+  on_pre_electric_wire_removed = #{} --[[@as defines.events.on_pre_electric_wire_removed]],
+  on_electric_wire_removed = #{} --[[@as defines.events.on_electric_wire_removed]],
+  on_pre_electric_network_created = #{} --[[@as defines.events.on_pre_electric_network_created]],
+  on_electric_network_created = #{} --[[@as defines.events.on_electric_network_created]],
+  on_pre_electric_network_destroyed = #{} --[[@as defines.events.on_pre_electric_network_destroyed]],
+  on_electric_network_destroyed = #{} --[[@as defines.events.on_electric_network_destroyed]],
+  on_pre_electric_network_merged = #{} --[[@as defines.events.on_pre_electric_network_merged]],
+  on_electric_network_merged = #{} --[[@as defines.events.on_electric_network_merged]],
+  on_pre_electric_network_split = #{} --[[@as defines.events.on_pre_electric_network_split]],
+  on_electric_network_split = #{}, --[[@as defines.events.on_electric_network_split]]
 }
 
 ---Called before an electric wire is added between two entities.\

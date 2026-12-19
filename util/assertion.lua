@@ -29,27 +29,27 @@ local _value_type = {
   ["gteqzero"] = 12,
   ["lteqzero"] = 13,
   ["energy"] = 14,
-  ["mapposition"] = 15
+  ["mapposition"] = 15,
 }
 
 ---@type {[perel.value_type]: fun(value: any): boolean}
 local type_checks = {
-  ["nil"]         = function (value) return value == nil end,
-  ["string"]      = function (value) return type(value) == "string" end,
-  ["table"]       = function (value) return type(value) == "table" end,
-  ["number"]      = function (value) return type(value) == "number" end,
-  ["userdata"]    = function (value) return type(value) == "userdata" end,
-  ["function"]    = function (value) return type(value) == "function" end,
-  ["boolean"]     = function (value) return type(value) == "boolean" end,
-  ["int"]         = function (value) return type(value) == "number" and math.floor(value) == value end,
-  ["uint"]        = function (value) return type(value) == "number" and math.floor(value) == value and value >= 0 end,
-  ["nonzero"]     = function (value) return type(value) == "number" and value ~= 0 end,
-  ["gtzero"]      = function (value) return type(value) == "number" and value > 0 end,
-  ["ltzero"]      = function (value) return type(value) == "number" and value < 0 end,
-  ["gteqzero"]    = function (value) return type(value) == "number" and value >= 0 end,
-  ["lteqzero"]    = function (value) return type(value) == "number" and value <= 0 end,
-  ["energy"]      = function (value) return type(value) == "string" and value:sub(-1) == "W" or value:sub(-1) == "J" and not not tonumber(value:sub(1,1)) end,
-  ["mapposition"] = function (value) return type(value) == "table" and not not (value[1] and value[2] or value.x and value.y) end
+  ["nil"]         = function(value) return value == nil end,
+  ["string"]      = function(value) return type(value) == "string" end,
+  ["table"]       = function(value) return type(value) == "table" end,
+  ["number"]      = function(value) return type(value) == "number" end,
+  ["userdata"]    = function(value) return type(value) == "userdata" end,
+  ["function"]    = function(value) return type(value) == "function" end,
+  ["boolean"]     = function(value) return type(value) == "boolean" end,
+  ["int"]         = function(value) return type(value) == "number" and math.floor(value) == value end,
+  ["uint"]        = function(value) return type(value) == "number" and math.floor(value) == value and value >= 0 end,
+  ["nonzero"]     = function(value) return type(value) == "number" and value ~= 0 end,
+  ["gtzero"]      = function(value) return type(value) == "number" and value > 0 end,
+  ["ltzero"]      = function(value) return type(value) == "number" and value < 0 end,
+  ["gteqzero"]    = function(value) return type(value) == "number" and value >= 0 end,
+  ["lteqzero"]    = function(value) return type(value) == "number" and value <= 0 end,
+  ["energy"]      = function(value) return type(value) == "string" and value:sub(-1) == "W" or value:sub(-1) == "J" and not not tonumber(value:sub(1, 1)) end,
+  ["mapposition"] = function(value) return type(value) == "table" and not not (value[1] and value[2] or value.x and value.y) end,
 }
 
 ---@type {[perel.value_type]: string}
@@ -67,7 +67,7 @@ local type_errors = {
 ---@param value any?
 ---@param e string error message
 ---@return boolean
-perel.assert = function (value, e, ...)
+perel.assert = function(value, e, ...)
   if value then return true end
   error(... and e:format(...) or e or "ERROR: perel.assert failed", 2)
   return false
@@ -78,7 +78,7 @@ end
 ---@param type perel.value_type|perel.value_type[]? type(s) to check
 ---@param e string error message
 ---@return boolean
-perel.type_assert = function (value, type, e, ...)
+perel.type_assert = function(value, type, e, ...)
   type = type or "nil"
   if _G.type(type) == "table" then
     for _, t in pairs(type --[[@as perel.value_type[] ]]) do
@@ -103,7 +103,7 @@ end
 ---@param value any?
 ---@param m string? log message
 ---@return boolean
-perel.soft_assert = function (value, m, ...)
+perel.soft_assert = function(value, m, ...)
   if value then return true end
   if m then log(... and m:format(...) or m) end
   return false
@@ -114,7 +114,7 @@ end
 ---@param type perel.value_type|perel.value_type[]? type(s) to check
 ---@param m string? log message
 ---@return boolean
-perel.soft_type_assert = function (value, type, m, ...)
+perel.soft_type_assert = function(value, type, m, ...)
   type = type or "nil"
   if _G.type(type) == "table" then
     for _, t in pairs(type --[[@as perel.value_type[] ]]) do

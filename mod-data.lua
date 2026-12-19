@@ -15,10 +15,10 @@ perel.postprocess = perel.postprocess or {}
 local mod_data = (data.raw["mod-data"] or {}).perel or {
   type = "mod-data",
   name = "perel",
-  data = {}
+  data = {},
 }
 
-data:extend{mod_data}
+data:extend { mod_data }
 perel.mod_data = data.raw["mod-data"].perel.data --[[@as PEREL.mod_data]]
 
 ---@class PEREL.mod_data

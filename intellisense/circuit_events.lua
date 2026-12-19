@@ -11,18 +11,18 @@
 ---@diagnostic disable-next-line: duplicate-doc-alias
 ---@enum defines.events
 defines.events = {
-  on_pre_circuit_wire_added = #{}--[[@as defines.events.on_pre_circuit_wire_added]],
-  on_circuit_wire_added = #{}--[[@as defines.events.on_circuit_wire_added]],
-  on_pre_circuit_wire_removed = #{}--[[@as defines.events.on_pre_circuit_wire_removed]],
-  on_circuit_wire_removed = #{}--[[@as defines.events.on_circuit_wire_removed]],
-  on_pre_circuit_network_created = #{}--[[@as defines.events.on_pre_circuit_network_created]],
-  on_circuit_network_created = #{}--[[@as defines.events.on_circuit_network_created]],
-  on_pre_circuit_network_destroyed = #{}--[[@as defines.events.on_pre_circuit_network_destroyed]],
-  on_circuit_network_destroyed = #{}--[[@as defines.events.on_circuit_network_destroyed]],
-  on_pre_circuit_network_merged = #{}--[[@as defines.events.on_pre_circuit_network_merged]],
-  on_circuit_network_merged = #{}--[[@as defines.events.on_circuit_network_merged]],
-  on_pre_circuit_network_split = #{}--[[@as defines.events.on_pre_circuit_network_split]],
-  on_circuit_network_split = #{}--[[@as defines.events.on_circuit_network_split]]
+  on_pre_circuit_wire_added = #{} --[[@as defines.events.on_pre_circuit_wire_added]],
+  on_circuit_wire_added = #{} --[[@as defines.events.on_circuit_wire_added]],
+  on_pre_circuit_wire_removed = #{} --[[@as defines.events.on_pre_circuit_wire_removed]],
+  on_circuit_wire_removed = #{} --[[@as defines.events.on_circuit_wire_removed]],
+  on_pre_circuit_network_created = #{} --[[@as defines.events.on_pre_circuit_network_created]],
+  on_circuit_network_created = #{} --[[@as defines.events.on_circuit_network_created]],
+  on_pre_circuit_network_destroyed = #{} --[[@as defines.events.on_pre_circuit_network_destroyed]],
+  on_circuit_network_destroyed = #{} --[[@as defines.events.on_circuit_network_destroyed]],
+  on_pre_circuit_network_merged = #{} --[[@as defines.events.on_pre_circuit_network_merged]],
+  on_circuit_network_merged = #{} --[[@as defines.events.on_circuit_network_merged]],
+  on_pre_circuit_network_split = #{} --[[@as defines.events.on_pre_circuit_network_split]],
+  on_circuit_network_split = #{}, --[[@as defines.events.on_circuit_network_split]]
 }
 
 ---Called before a circuit wire is added between two entities.\

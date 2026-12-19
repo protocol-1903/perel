@@ -23,7 +23,7 @@ require "util"
 perel = perel or {}
 
 ---Returns any fluidbox connected neighbours. by default only includes normal connections
----@param entity LuaEntity 
+---@param entity LuaEntity
 ---@param include_undergrounds? boolean whether or not to include underground connections, default false
 ---@param include_linked? boolean whether or not to include linked connections, default false
 ---@return LuaEntity[] neighbours
@@ -34,7 +34,7 @@ perel.get_fluidbox_neighoburs = function(entity, include_undergrounds, include_l
     for _, pipe_connection in pairs(entity.get_fluid_box_pipe_connections(i)) do
       ---@cast pipe_connection PipeConnection
       if pipe_connection.target and (include_undergrounds and pipe_connection.connection_type ~= "linked" or include_linked and pipe_connection.connection_type ~= "underground" or pipe_connection.connection_type == "normal") then
-        neighbours[#neighbours+1] = pipe_connection.target
+        neighbours[#neighbours + 1] = pipe_connection.target
       end
     end
   end
@@ -42,7 +42,7 @@ perel.get_fluidbox_neighoburs = function(entity, include_undergrounds, include_l
 end
 
 ---Returns any fluidbox connected neighbours, indexed by fluidbox and connection id. by default only includes normal connections
----@param entity LuaEntity 
+---@param entity LuaEntity
 ---@param include_undergrounds? boolean whether or not to include underground connections, default false
 ---@param include_linked? boolean whether or not to include linked connections, default false
 ---@return LuaEntity[][] neighbours
@@ -62,7 +62,7 @@ perel.get_fluidbox_neighoburs_by_fluidbox_and_connection = function(entity, incl
 end
 
 ---Returns any fluidbox targets. by default only includes normal connections
----@param entity LuaEntity 
+---@param entity LuaEntity
 ---@param include_undergrounds? boolean whether or not to include underground connections, default false
 ---@param include_linked? boolean whether or not to include linked connections, default false
 ---@return PipeConnection[] fluidbox_targets
@@ -73,7 +73,7 @@ perel.get_fluidbox_targets = function(entity, include_undergrounds, include_link
     for _, pipe_connection in pairs(entity.get_fluid_box_pipe_connections(i)) do
       ---@cast pipe_connection PipeConnection
       if pipe_connection.target and (include_undergrounds and pipe_connection.connection_type ~= "linked" or include_linked and pipe_connection.connection_type ~= "underground" or pipe_connection.connection_type == "normal") then
-        fluidbox_targets[#fluidbox_targets+1] = pipe_connection
+        fluidbox_targets[#fluidbox_targets + 1] = pipe_connection
       end
     end
   end
@@ -81,7 +81,7 @@ perel.get_fluidbox_targets = function(entity, include_undergrounds, include_link
 end
 
 ---Returns any fluidbox targets, indexed by fluidbox and connection id. by default only includes normal connections
----@param entity LuaEntity 
+---@param entity LuaEntity
 ---@param include_undergrounds? boolean whether or not to include underground connections, default false
 ---@param include_linked? boolean whether or not to include linked connections, default false
 ---@return PipeConnection[][] fluidbox_targets
@@ -101,7 +101,7 @@ perel.get_fluidbox_targets_by_fluidbox_and_connection = function(entity, include
 end
 
 ---Returns the bitmask that represents the fluid connections of this entity. only includes connections that are valid and in use. may return nonsensical values when used on entities that do not have pipe-like connections
----@param entity LuaEntity 
+---@param entity LuaEntity
 ---@param include_undergrounds? boolean whether or not to include underground connections, default false
 ---@param include_linked? boolean whether or not to include linked connections, default false
 ---@return uint mask
@@ -151,15 +151,15 @@ perel.get_possible_fluidbox_neighbours = function(entity, categories)
     for _, pipe_connection in pairs(entity.get_fluid_box_pipe_connections(i)) do
       ---@cast pipe_connection PipeConnection
       if pipe_connection.target and pipe_connection.connection_type == "normal" then
-        neighbours[#neighbours+1] = pipe_connection.target
+        neighbours[#neighbours + 1] = pipe_connection.target
       elseif not pipe_connection.target then
-        for _, e in pairs(entity.surface.find_entities_filtered{
-          position = pipe_connection.target_position
+        for _, e in pairs(entity.surface.find_entities_filtered {
+          position = pipe_connection.target_position,
         }) do
           ---@diagnostic disable-next-line: param-type-mismatch
           for category in pairs(perel.get_entity_connection_categories(e.type == "entity-ghost" and e.ghost_prototype or e.prototype)) do
             if categories[category] then
-              neighbours[#neighbours+1] = e
+              neighbours[#neighbours + 1] = e
               break
             end
           end
@@ -185,16 +185,16 @@ perel.get_possible_fluidbox_neighbours_by_fluidbox_and_connection = function(ent
     for j, pipe_connection in pairs(entity.get_fluid_box_pipe_connections(i)) do
       ---@cast pipe_connection PipeConnection
       if pipe_connection.target then
-        neighbours[i][j] = {pipe_connection.target}
+        neighbours[i][j] = { pipe_connection.target }
       elseif not pipe_connection.target then
         neighbours[i][j] = {}
-        for _, e in pairs(entity.surface.find_entities_filtered{
-          position = pipe_connection.target_position
-          }) do
+        for _, e in pairs(entity.surface.find_entities_filtered {
+          position = pipe_connection.target_position,
+        }) do
           ---@diagnostic disable-next-line: param-type-mismatch
           for category in pairs(perel.get_entity_connection_categories(e.type == "entity-ghost" and e.ghost_prototype or e.prototype)) do
             if categories[category] then
-              neighbours[i][j][#neighbours[i][j]+1] = e
+              neighbours[i][j][#neighbours[i][j] + 1] = e
               break
             end
           end
@@ -209,7 +209,7 @@ end
 ---@param entity LuaEntity
 ---@param index? uint fluidbox index to check, defaults to 1
 ---@return Fluid?
-perel.get_fluid = function (entity, index)
+perel.get_fluid = function(entity, index)
   if entity.fluids_count < (index or 1) then return end
   local fluid = entity.get_fluid(index or 1)
   if not fluid then return end
@@ -221,7 +221,7 @@ end
 
 ---@param entity LuaEntity
 ---@return FluidAmount
-perel.calculate_fluid_consumption = function (entity)
+perel.calculate_fluid_consumption = function(entity)
   if entity.type == "entity-ghost" or not entity.active then return 0 end
   local prototype = entity.prototype
   local energy_souce = prototype.fluid_energy_source_prototype
@@ -233,10 +233,10 @@ perel.calculate_fluid_consumption = function (entity)
   local energy_usage = prototype.energy_usage * 60 * (prototype.energy_usage_quality_scaling and prototype.energy_usage_quality_multiplier[entity.quality] or 1)
   local stored_energy = 0 --[[@as number]]
   if energy_souce.burns_fluid and fluid_prototype.fuel_value ~= 0 then
-    stored_energy = fluid_prototype.fuel_value -- J/unit
+    stored_energy = fluid_prototype.fuel_value                                                                                                        -- J/unit
   elseif not energy_souce.burns_fluid and fluid.temperature then
     local deltaT = math.min(fluid.temperature, math.min(energy_souce.maximum_temperature or fluid.temperature)) - fluid_prototype.default_temperature -- C
-    stored_energy = deltaT * fluid_prototype.heat_capacity -- J/unit
+    stored_energy = deltaT * fluid_prototype.heat_capacity                                                                                            -- J/unit
   end
   return stored_energy > 0 and energy_usage / stored_energy or 0
 end

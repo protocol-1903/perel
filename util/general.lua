@@ -23,7 +23,7 @@ local mult_lookup = {
     "Z",
     "Y",
     "R",
-    "Q"
+    "Q",
   },
   str2int = {
     ["k"] = 3,
@@ -35,8 +35,8 @@ local mult_lookup = {
     ["Z"] = 21,
     ["Y"] = 24,
     ["R"] = 27,
-    ["Q"] = 30
-  }
+    ["Q"] = 30,
+  },
 }
 
 ---Parses a number into Watts. May lose precision of lower digits

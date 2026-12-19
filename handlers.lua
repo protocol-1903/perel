@@ -40,7 +40,7 @@ perel.on_event = function(event, handler)
         for _, handle in pairs(event_handlers[event]) do handle(e) end
       end)
     end
-    event_handlers[event][#event_handlers[event]+1] = handler
+    event_handlers[event][#event_handlers[event] + 1] = handler
   end
 end
 
@@ -48,7 +48,7 @@ event_handlers.on_init = {}
 
 ---@param handler fun(event: ConfigurationChangedData?)
 perel.on_init = function(handler)
-  event_handlers.on_init[#event_handlers.on_init+1] = handler
+  event_handlers.on_init[#event_handlers.on_init + 1] = handler
 end
 
 script.on_init(function(e)
@@ -62,7 +62,7 @@ end)
 ---Register an object then immediately destroy it, triggering a subtick event
 ---@return uint64, uint64, defines.target_type
 perel.tock = function()
-  storage.grandfather.insert{name = "coin", health = 0.5}
+  storage.grandfather.insert { name = "coin", health = 0.5 }
   ---@diagnostic disable-next-line: param-type-mismatch
   local num, num2, type = script.register_on_object_destroyed(storage.grandfather[1].item)
   storage.grandfather.clear()
@@ -100,7 +100,7 @@ perel.delayed_fire_event = function(event_name, event_data, skip_pre_fire_event)
   if perel.enabled_events[event_name] then
     storage.event_deathrattles[perel.tock()] = {
       event_name = event_name,
-      event_data = event_data
+      event_data = event_data,
     }
   end
 
@@ -115,7 +115,7 @@ perel.special_handlers = {}
 
 ---Generic post event subtick handler via deathrattles
 ---@param event EventData.on_object_destroyed
-perel.on_event(defines.events.on_object_destroyed, function (event)
+perel.on_event(defines.events.on_object_destroyed, function(event)
   local metadata = storage.event_deathrattles[event.registration_number]
   storage.event_deathrattles[event.registration_number] = nil
 

@@ -74,7 +74,7 @@ perel.insert_tag = function(ghost, table, tag, key)
   local tags = ghost.tags or {}
   tags.perel = tags.perel or {}
   tags.perel[table] = tags.perel[table] or {}
-  tags.perel[table][key or #tags.perel[table]+1] = tag
+  tags.perel[table][key or #tags.perel[table] + 1] = tag
   ghost.tags = tags
 end
 
